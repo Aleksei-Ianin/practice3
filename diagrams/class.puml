@@ -1,0 +1,42 @@
+@startuml
+interface OperationStrategy {
++Execute(a, b float64) (float64, error)
++Name() string
+}
+
+class Add
+class Subtract
+class Multiply
+class Divide
+class Power
+
+OperationStrategy <|.. Add
+OperationStrategy <|.. Subtract
+OperationStrategy <|.. Multiply
+OperationStrategy <|.. Divide
+OperationStrategy <|.. Power
+
+class OperationFactory {
++Create(opName string) OperationStrategy
+}
+
+class Calculator {
+-observers []Observer
++Subscribe(obs Observer)
++Notify(event string, data interface{})
++Compute(a, b float64, op OperationStrategy) (float64, error)
+}
+
+interface Observer {
++Update(event string, data interface{})
+}
+
+class ConsoleLogger {
++Update(event string, data interface{})
+}
+
+Observer <|.. ConsoleLogger
+Calculator o--> Observer
+Calculator --> OperationStrategy
+OperationFactory ..> OperationStrategy : creates
+@enduml

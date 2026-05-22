@@ -1,0 +1,22 @@
+@startuml
+package "CLI" {
+    [cmd/app/main.go] as Main
+}
+package "internal/domain" {
+    [Calculator] as Calc
+    [OperationStrategy] as Strat
+    [Observer] as Obs
+}
+package "internal/patterns" {
+    [Add, Subtract, ...] as Ops
+    [OperationFactory] as Factory
+    [ConsoleLogger] as Logger
+}
+
+Main --> Factory : использует
+Main --> Calc : использует
+Factory ..> Ops : создаёт
+Calc --> Strat : вызывает
+Calc --> Obs : уведомляет
+Logger ..> Obs : реализует
+@enduml

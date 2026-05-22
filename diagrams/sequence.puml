@@ -1,0 +1,17 @@
+@startuml
+actor User
+participant "main" as Main
+participant "OperationFactory" as Factory
+participant "Calculator" as Calc
+participant "ConsoleLogger" as Logger
+
+User -> Main : ./calculator -a 5 -b 3 -op add
+Main -> Factory : Create("add")
+Factory --> Main : AddStrategy
+Main -> Calc : Compute(5, 3, AddStrategy)
+Calc -> Calc : strategy.Execute(5,3)
+Calc -> Logger : Notify("success", data)
+Logger --> Calc : (log output)
+Calc --> Main : result (8)
+Main --> User : "Результат: 8"
+@enduml
